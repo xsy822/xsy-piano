@@ -1,0 +1,235 @@
+.performance {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: #101423;
+  container: performance / size;
+}
+.performance {
+  position: relative;
+}
+.practice-hud,
+.target-list,
+.cue-box,
+.scoreboard {
+  display: flex;
+  align-items: center;
+}
+.sheet-strip {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 70%, #1f345051, transparent 65%),
+    radial-gradient(ellipse at 95% 40%, #49274450, transparent 60%), #101527;
+  box-shadow:
+    inset 0 -1px #ffffff17,
+    inset 0 1px #ffffff0b;
+  height: min(var(--desired), 34cqh);
+  flex: none;
+}
+.sheet-strip canvas {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  max-width: 100%;
+  max-height: 100%;
+  touch-action: manipulation;
+}
+.performance:not(.reading) .sheet-strip.stacked {
+  height: min(var(--desired), 46cqh);
+}
+.sheet-strip.scrollable {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  scrollbar-color: #9488c9 #17203a;
+}
+.sheet-strip.scrollable canvas {
+  position: sticky;
+  top: 0;
+  display: block;
+  touch-action: pan-y;
+}
+.reading .sheet-strip {
+  height: auto;
+  flex: 1;
+}
+.reading .stage {
+  flex: none;
+  height: min(46cqh, clamp(138px, 25cqw, 360px));
+}
+.reading.no-hands .stage {
+  height: min(34cqh, 197px);
+}
+.training .sheet-strip {
+  max-height: 32cqh;
+}
+.training.reading .sheet-strip {
+  max-height: none;
+}
+.practice-hud {
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+  justify-content: space-between;
+}
+.cue-box {
+  gap: 8px;
+  min-width: 0;
+}
+.cue-label {
+  color: #a8b3d0;
+  font-size: 12px;
+  flex: none;
+}
+.cue-label.waiting {
+  color: #ffc68b;
+}
+.target-list {
+  gap: 5px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.target-list button {
+  flex: none;
+  font-size: 13px;
+  font-weight: 580;
+  min-height: 27px;
+  padding: 3px 7px;
+  opacity: 1;
+  background: #ffffff08;
+}
+.edit-digits {
+  position: absolute;
+  left: 14px;
+  top: 95%;
+  padding: 9px 12px;
+  font-size: 13px;
+  background: #1a2036f5;
+}
+.edit-digits > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.edit-digits > div button:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+.edit-digits > div button {
+  background: #ffffff0e;
+  color: white;
+}
+.scoreboard {
+  gap: 13px;
+  flex: none;
+  white-space: nowrap;
+}
+.scoreboard strong {
+  color: #eee9ff;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.scoreboard small {
+  color: var(--muted);
+  font-size: 11px;
+  margin-left: 4px;
+}
+.scoreboard progress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.judge,
+.count-in {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 12px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: #90f1cb;
+  background: #0d182af0;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.judge.wrong,
+.judge.miss {
+  color: #ff9ba7;
+}
+.judge.late {
+  color: #ffdd82;
+}
+.count-in {
+  font-size: 19px;
+  color: #d7ccff;
+}
+.panel-toast {
+  padding: 8px 24px;
+  font-size: 13px;
+  color: #d9d3ff;
+  background: #373354;
+}
+.about-links {
+  display: flex;
+  gap: 16px;
+}
+.about-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.panel-tabs button {
+  padding-inline: 5px;
+}
+.panel-body .option-buttons button {
+  background: #ffffff05;
+}
+.panel-body .option-buttons button[aria-pressed='true'] {
+  background: #38305c;
+}
+@container performance (max-width:1010px) {
+  .scoreboard > div:last-of-type {
+    display: none;
+  }
+}
+@container performance (max-width:789px) {
+  .scoreboard > div:nth-child(2) {
+    display: none;
+  }
+  .practice-hud {
+    gap: 5px;
+  }
+  .cue-box {
+    gap: 4px;
+  }
+}
+@container performance (max-width:574px) {
+  .cue-label:not(.waiting) {
+    display: none;
+  }
+  .scoreboard strong {
+    font-size: 13px;
+  }
+  .scoreboard small {
+    font-size: 10px;
+  }
+  .target-list button {
+    font-size: 12px;
+    padding: 3px 4px;
+  }
+  .sheet-strip {
+    height: min(var(--desired), 29cqh);
+  }
+}
+@container performance (max-height:460px) {
+  .sheet-strip {
+    height: min(var(--desired), 39cqh);
+  }
+}

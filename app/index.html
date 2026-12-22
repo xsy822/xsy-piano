@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10111c" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <title>小世炎钢琴 · 听见每一次落键</title>
+  </head>
+  <body style="margin: 0; background: #0e101b">
+    <style>
+      .boot {
+        min-height: 100dvh;
+        display: grid;
+        place-content: center;
+        gap: 1em;
+        text-align: center;
+        font: 14px system-ui;
+        color: #d1d7ed;
+      }
+      .late-retry {
+        animation: retry-in 0.3s 7s both;
+        color: #c9baff;
+      }
+      @keyframes retry-in {
+        from {
+          opacity: 0;
+          visibility: hidden;
+        }
+        to {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+    </style>
+    <div id="app">
+      <div class="boot" role="status">
+        正在打开小世炎钢琴…<a class="late-retry" href="/">重新加载</a>
+      </div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

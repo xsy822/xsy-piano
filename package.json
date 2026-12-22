@@ -1,0 +1,37 @@
+{
+  "name": "xsy-piano",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "examples": "tsx scripts/examples.ts",
+    "predev": "npm run examples",
+    "dev": "vite --host 127.0.0.1",
+    "prebuild": "npm run examples",
+    "build": "vue-tsc --noEmit && vite build",
+    "start": "node scripts/serve.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "npm test && npm run build",
+    "format": "prettier --write \"app/src/**/*.{ts,css,vue}\" \"scripts/*.mjs\" \"scripts/*.ts\" \"tests/*.ts\" app/index.html package.json tsconfig.json vite.config.ts .prettierrc.json"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.93.0",
+    "@vexflow-fonts/bravura": "^1.0.2",
+    "idb": "^8.0.4",
+    "midi-file": "^1.2.4",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vue-tsc": "^3.4.2"
+  },
+  "license": "LicenseRef-MIT-FC-1.0",
+  "description": "小世炎钢琴 3 · 浏览器中的 MIDI 播放、识谱与跟练"
+}
